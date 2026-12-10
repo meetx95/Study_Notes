@@ -1,6 +1,7 @@
 const express = require("express");
 const app = express();
 
+// Get request route
 app.get("/", (req, res) => {
   res.send("Yokoso, watashi no Soul Society e");
 });
@@ -13,9 +14,20 @@ app.get("/Main", (req, res) => {
   res.send("Itchigo Kurosaki - Bankai: Tensa Zangetsu");
 });
 
-app.get("/second", (req, res) => {
-  res.send("Shunsui kyoraku - Bankai: Katen Kyōkotsu: Karamatsu Shinjū");
+// JSON response route
+app.get("/name", (req, res) => {
+  res.json([
+    {
+      name: "Shunsui kyoraku",
+      bankai: "Katen Kyōkotsu: Karamatsu Shinjū",
+    },
+    {
+      name: "Byakuya Kuchiki",
+      bankai: "Senbonzakura Kageyoshi",
+    },
+  ]);
 });
+
 
 app.listen(3000, () => {
   console.log("Server is running on port 3000");
