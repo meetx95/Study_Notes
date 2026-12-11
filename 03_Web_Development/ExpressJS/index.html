@@ -1,31 +1,26 @@
 <html>
   <head>
-    <title>Front-end</title>
+    <title>Frontend</title>
   </head>
+
   <body>
     <h1>Data</h1>
     <button id="getDataBtn">Get Data</button>
-
     <script>
       const heading = document.querySelector("h1");
       const getDataBtn = document.getElementById("getDataBtn");
-
-      getDataBtn.addEventListener("click", () => {
-        fetch("http://localhost:3000/message")
-          .then((response) => {
-            if (!respomse.ok) {
-              throw new Error(
-                `Server error: ${response.status} ${response.statusText}`,
-              );
-            }
-            return response.json();
-          })
-          .then((data) => {
-            heading.textContent = data.message;
-          })
-          .catch((err) => {
-            console.error(err);
-          });
+      getDataBtn.addEventListener("click", async () => {
+        try {
+          const response = await fetch("http://localhost:3000/message");
+          if (!response.ok) {
+            throw new Error(`Server error: ${response.status}`);
+          }
+          const data = await response.json();
+          heading.textContent = data.message;
+        } catch (err) {
+          console.error(err);
+          heading.textContent = "Something went wrong!";
+        }
       });
     </script>
   </body>

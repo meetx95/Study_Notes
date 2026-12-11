@@ -1,57 +1,65 @@
 const cors = require("cors");
 const express = require("express");
 const app = express();
+const PORT = 3000;
 
+// Middleware
 app.use(
   cors({
     origin: ["http://localhost:5500", "http://127.0.0.1:5500"],
   }),
 );
-// Get request route
+
+app.use(express.json());
+
+// Home route
 app.get("/", (req, res) => {
-  res.send("Yokoso, watashi no Soul Society e");
+  res.send("Welcome to Express.js");
 });
 
+// About route
 app.get("/about", (req, res) => {
-  res.send("Genryūsai Shigekuni Yamamoto - Bankai: Zanka no Tachi");
+  res.send("This is the About page");
 });
 
-app.get("/Main", (req, res) => {
-  res.send("Itchigo Kurosaki - Bankai: Tensa Zangetsu");
-});
-
-// JSON response route
+// JSON route
 app.get("/name", (req, res) => {
   res.json([
-    { id: 1, name: "Ichigo Kurosaki", bankai: "Tensa Zangetsu" },
-    { id: 2, name: "Rukia Kuchiki", bankai: "Hakka no Togame" },
-    { id: 3, name: "Renji Abarai", bankai: "Sōō Zabimaru" },
-    { id: 4, name: "Byakuya Kuchiki", bankai: "Senbonzakura Kageyoshi" },
-    { id: 5, name: "Tōshirō Hitsugaya", bankai: "Daiguren Hyōrinmaru" },
-    { id: 6, name: "Kenpachi Zaraki", bankai: "Nozarashi" },
-    { id: 7, name: "Sajin Komamura", bankai: "Kokujo Tengen Myo'o" },
+    { id: 1, name: "Ichigo Kurosaki" },
+    { id: 2, name: "Rukia Kuchiki" },
+    { id: 3, name: "Renji Abarai" },
   ]);
 });
 
-// Dynamic route parameter
+// Dynamic route
 app.get("/name/:id", (req, res) => {
   const id = Number(req.params.id);
 
   const characters = [
-    { id: 1, name: "Ichigo Kurosaki", bankai: "Tensa Zangetsu" },
-    { id: 2, name: "Rukia Kuchiki", bankai: "Hakka no Togame" },
-    { id: 3, name: "Renji Abarai", bankai: "Sōō Zabimaru" },
+    { id: 1, name: "Ichigo Kurosaki" },
+    { id: 2, name: "Rukia Kuchiki" },
+    { id: 3, name: "Renji Abarai" },
   ];
 
-  const requestCharacter = characters.find((character) => character.id === id);
-  res.json(requestCharacter);
+  const character = characters.find((item) => item.id === id);
+
+  if (!character) {
+    return res.status(404).json({
+      message: "Character not found",
+    });
+  }
+
+  res.json(character);
 });
 
-// Front-end route
+// Frontend message
 app.get("/message", (req, res) => {
-  res.json({ message: "Hola, watashi no Soul Society e from backend" });
+  res.json({
+    message: "Hello from Express Backend!",
+  });
 });
 
-app.listen(3000, () => {
-  console.log("Server is running on port 3000");
+// Start server
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
 });
