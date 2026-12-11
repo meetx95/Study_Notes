@@ -14,7 +14,7 @@ app.use(express.json());
 
 // Home route
 app.get("/", (req, res) => {
-  res.send("Welcome to Express.js");
+  res.send("Im just a reader!");
 });
 
 // About route
@@ -55,7 +55,7 @@ app.get("/name/:id", (req, res) => {
 // Frontend message
 app.get("/message", (req, res) => {
   res.json({
-    message: "Hello from Express Backend!",
+    message: "Yoah... Long time no see..!",
   });
 });
 
