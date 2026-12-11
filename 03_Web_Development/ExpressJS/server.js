@@ -14,7 +14,7 @@ app.use(express.json());
 
 // Home route
 app.get("/", (req, res) => {
-  res.send("Im just a reader!");
+  res.send("I'm just a reader!");
 });
 
 // About route
